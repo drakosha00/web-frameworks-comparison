@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Camera Recorder – Three.js</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #ffffff;
+      color: #333;
+      font-family: "Segoe UI", Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Header ─────────────────────────────────── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: #fff;
+      border-bottom: 3px solid #87b82e;
+    }
+    .header .logo-squares {
+      display: flex; gap: 3px;
+    }
+    .header .logo-squares span {
+      width: 14px; height: 20px; background: #87b82e; display: block;
+    }
+    .header .uni-name {
+      font-size: 14px; color: #555; text-align: right; line-height: 1.3;
+    }
+    .header .uni-name strong {
+      font-size: 18px; color: #333; display: block;
+    }
+
+    /* ── Main content ───────────────────────────── */
+    .main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      position: relative;
+    }
+    h1 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #333;
+    }
+    h1 span { color: #87b82e; font-weight: 700; }
+
+    /* ── Canvas container ───────────────────────── */
+    .canvas-wrap {
+      width: 100%;
+      max-width: 900px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f5f5f5;
+    }
+    #three-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* ── Playback ───────────────────────────────── */
+    #playback-area {
+      margin-top: 16px;
+      display: none;
+      width: 100%;
+      max-width: 900px;
+    }
+    #playback-area video {
+      width: 100%;
+      border: 2px solid #87b82e;
+      border-radius: 8px;
+    }
+
+    /* ── Decorative shapes ──────────────────────── */
+    .deco {
+      position: fixed; bottom: 0; left: 0;
+      width: 220px; height: 280px;
+      pointer-events: none; z-index: -1;
+    }
+    .deco .tri {
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 0;
+      border-left: 180px solid #b5d334;
+      border-top: 260px solid transparent;
+    }
+    .deco .rect1 {
+      position: absolute; bottom: 80px; left: 30px;
+      width: 60px; height: 80px; background: #3d6b1e;
+    }
+    .deco .rect2 {
+      position: absolute; bottom: 60px; left: 55px;
+      width: 30px; height: 30px; background: #87b82e;
+    }
+    .deco .circle {
+      position: absolute; bottom: 160px; left: 60px;
+      width: 30px; height: 30px; border-radius: 50%; background: #c8e600;
+    }
+    .deco .bar {
+      position: absolute; bottom: 30px; left: 10px;
+      width: 14px; height: 60px; background: #1a3a0a;
+    }
+    .deco .bar2 {
+      position: absolute; bottom: 20px; left: 50px;
+      width: 50px; height: 12px; background: #c8e600;
+    }
+
+    /* ── Mobile ──────────────────────────────────── */
+    @media (max-width: 600px) {
+      .header { padding: 8px 12px; }
+      .header .uni-name strong { font-size: 14px; }
+      .header .uni-name { font-size: 11px; }
+      h1 { font-size: 1rem; }
+      .main { padding: 8px; }
+      .deco { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-squares"><span></span><span></span></div>
+    <div class="uni-name">
+      <strong>FH JOANNEUM</strong>
+      University of Applied Sciences
+    </div>
+  </div>
+
+  <div class="main">
+    <h1>Camera Recorder &ndash; <span>Three.js</span></h1>
+    <div class="canvas-wrap">
+      <canvas id="three-canvas" width="900" height="500"></canvas>
+    </div>
+    <div id="playback-area">
+      <video id="playback-video" controls></video>
+    </div>
+  </div>
+
+  <div class="deco">
+    <div class="tri"></div>
+    <div class="rect1"></div>
+    <div class="rect2"></div>
+    <div class="circle"></div>
+    <div class="bar"></div>
+    <div class="bar2"></div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
